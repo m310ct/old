@@ -79,4 +79,4 @@ var searchFunc = function (path, search_id, content_id) {
 };
 
 // 调用搜索函数
-searchFunc("/search.json", "search-input", "search-results");
+searchFunc("/old/search.json", "search-input", "search-results");

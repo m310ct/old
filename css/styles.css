@@ -14,15 +14,15 @@ body{
   cursor: url('../cursor/cursor.cur'), auto;
 }
 input, textarea {
-  cursor: url('/cursor/text.cur'), text;
+  cursor: url('/old/cursor/text.cur'), text;
 }
 
 a {
-  cursor: url('/cursor/link.cur'), pointer;
+  cursor: url('/old/cursor/link.cur'), pointer;
 }
 
 button {
-  cursor: url('/cursor/link.cur'), pointer;
+  cursor: url('/old/cursor/link.cur'), pointer;
 }
 
 ::selection {
