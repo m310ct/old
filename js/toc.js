@@ -4,6 +4,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const headings = document.querySelectorAll("#article-content h1, #article-content h2, #article-content h3");
   
     if (headings.length === 0) return;
+    // The archived template omitted the sidebar. Keep the original Hexo IDs
+    // for incoming fragments and still honor older, generated #toc-N links.
+    if (!tocContainer) {
+      const oldAnchor = /^#toc-([0-9]+)$/.exec(location.hash);
+      if (oldAnchor) headings[Number(oldAnchor[1])]?.scrollIntoView();
+      return;
+    }
   
     let tocHTML = "<ul class='toc-list'>";
     headings.forEach((heading, index) => {
@@ -27,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   
-    toggleButton.addEventListener("click", function () {
+    toggleButton?.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth"});
     });
   });
